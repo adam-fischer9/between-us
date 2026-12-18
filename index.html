@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Between Us: Questions to ask your partner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png">
+</head>
+<body data-page="home">
+    <header>
+        <a class="brand" href="index.html">
+            <span class="brand-logo" aria-hidden="true">BU</span>
+            <span class="brand-text">
+                <span class="brand-name">Between Us</span>
+                <span class="brand-tagline">Questions to ask your partner</span>
+            </span>
+        </a>
+    </header>
+
+    <main>
+        <section class="home-grid">
+            <div class="today-card">
+                <div>
+                    <span class="today-label">Today's Question</span>
+                    <p class="today-text" id="todayQuestionText">Loading...</p>
+                </div>
+                <div class="card-footer">
+                    <button class="copy-btn" id="copyTodayBtn" type="button" aria-label="Copy question" title="Copy question">
+                        <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="topics-list" id="topicsList"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">Make with love by Adam Fischer</footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
