@@ -10,7 +10,20 @@ function buildDecks(questions, size = DECK_SIZE) {
 
 async function copyText(text, button) {
     try {
-        await navigator.clipboard.writeText(text);
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            document.execCommand('copy');
+            document.body.removeChild(helper);
+        }
+
         button.classList.add('copied');
         button.setAttribute('aria-label', 'Copied');
         button.setAttribute('title', 'Copied');
@@ -39,14 +52,14 @@ async function init() {
         if (page === 'topic') initTopic(topics);
         if (page === 'deck') initDeck(topics);
     } catch (error) {
-        console.error('Error loading questions.json:', error);
+        console.error('Error loading data/questions.json:', error);
         const fallbackEl =
             document.getElementById('todayQuestionText') ||
             document.getElementById('deckTopicTitle') ||
             document.getElementById('activeDeckTitle');
         if (fallbackEl) {
             fallbackEl.textContent =
-                'Could not load questions.json. Run a local server (python3 -m http.server 8000).';
+                'Could not load data/questions.json. Run a local server (python3 -m http.server 8000).';
         }
     }
 }
@@ -93,7 +106,7 @@ function initTopic(topics) {
         return;
     }
 
-    document.title = `${topic.title} - Between Us`;
+    document.title = `${topic.title} — Between Us`;
     deckTopicTitle.textContent = topic.title;
     deckTopicDesc.textContent = topic.description;
 
@@ -122,6 +135,7 @@ function initDeck(topics) {
     const backToDecksLink = document.getElementById('backToDecksLink');
     const activeDeckTitle = document.getElementById('activeDeckTitle');
     const activeDeckSubtitle = document.getElementById('activeDeckSubtitle');
+    const questionCard = document.getElementById('questionCard');
     const activeQuestionText = document.getElementById('activeQuestionText');
     const copyQuestionBtn = document.getElementById('copyQuestionBtn');
     const prevBtn = document.getElementById('prevBtn');
@@ -137,9 +151,9 @@ function initDeck(topics) {
     const deck = decks[deckNumber - 1] || decks[0] || [];
     const validDeckNumber = decks[deckNumber - 1] ? deckNumber : 1;
 
-    document.title = `${topic.title} · Deck ${validDeckNumber} - Between Us`;
+    document.title = `${topic.title} · Deck ${validDeckNumber} — Between Us`;
     backToDecksLink.href = `topic.html?id=${encodeURIComponent(topic.id)}`;
-    activeDeckTitle.textContent = `${topic.title} - Deck ${validDeckNumber}`;
+    activeDeckTitle.textContent = `${topic.title} — Deck ${validDeckNumber}`;
     activeDeckSubtitle.textContent = topic.description;
 
     let currentIndex = 0;
@@ -168,6 +182,32 @@ function initDeck(topics) {
     copyQuestionBtn.addEventListener('click', () => {
         copyText(activeQuestionText.textContent, copyQuestionBtn);
     });
+
+    // Left/right swipe on mobile question cards
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    if (questionCard) {
+        questionCard.addEventListener('touchstart', (e) => {
+            const touch = e.changedTouches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        }, { passive: true });
+
+        questionCard.addEventListener('touchend', (e) => {
+            const touch = e.changedTouches[0];
+            const dx = touch.clientX - touchStartX;
+            const dy = touch.clientY - touchStartY;
+
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                if (dx < 0) {
+                    showNext();
+                } else {
+                    showPrev();
+                }
+            }
+        }, { passive: true });
+    }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') showPrev();

@@ -19,20 +19,30 @@
     padding: 0;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-page);
     color: var(--text-main);
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+    touch-action: manipulation;
 }
 
 /* Header & Brand Logo */
 header {
     background-color: var(--bg-card);
     border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
+    padding: calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 14px calc(20px + env(safe-area-inset-left));
 }
 
 .brand {
@@ -90,7 +100,7 @@ main {
     width: 100%;
     max-width: 980px;
     margin: 0 auto;
-    padding: 36px 20px;
+    padding: 36px calc(20px + env(safe-area-inset-right)) 36px calc(20px + env(safe-area-inset-left));
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -137,6 +147,7 @@ main {
     line-height: 1.5;
     color: var(--text-main);
     margin-bottom: 28px;
+    overflow-wrap: anywhere;
 }
 
 .card-footer {
@@ -147,13 +158,13 @@ main {
 
 /* Icon Copy Button */
 .copy-btn {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background-color: var(--btn-bg);
     color: var(--btn-text);
     border: 1px solid var(--border);
-    border-radius: 11px;
+    border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -162,8 +173,8 @@ main {
 }
 
 .copy-btn svg {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
 }
 
 .copy-btn .icon-check {
@@ -256,6 +267,7 @@ main {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    min-height: 40px;
     margin-bottom: 16px;
     transition: color 0.2s ease;
 }
@@ -351,6 +363,7 @@ main {
     flex-direction: column;
     justify-content: space-between;
     text-align: center;
+    touch-action: pan-y;
 }
 
 .question-text {
@@ -359,6 +372,7 @@ main {
     line-height: 1.55;
     color: var(--text-main);
     margin: auto 0 28px;
+    overflow-wrap: anywhere;
 }
 
 .progress-counter {
@@ -370,7 +384,7 @@ main {
 /* Footer */
 .site-footer {
     text-align: center;
-    padding: 20px;
+    padding: 20px calc(20px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
     font-size: 0.85rem;
     color: var(--text-muted);
     border-top: 1px solid var(--border);
@@ -431,8 +445,8 @@ main {
     }
 
     .nav-arrow {
-        width: 52px;
-        height: 44px;
+        width: 64px;
+        height: 48px;
         border-radius: 14px;
     }
 }
