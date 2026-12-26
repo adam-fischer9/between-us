@@ -1,0 +1,61 @@
+name: Update Daily Question
+
+on:
+  schedule:
+    # Runs once a day at 00:00 UTC (06:30 AM Myanmar time)
+    - cron: "0 0 * * *"
+  workflow_dispatch: # Lets you test it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-question:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Pick random question
+        run: |
+          python3 - <<'EOF'
+          import json
+          import random
+          from pathlib import Path
+
+          path = Path("data/questions.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+
+          pool = [
+              q
+              for topic in data.get("topics", [])
+              for q in topic.get("questions", [])
+              if isinstance(q, str) and q.strip()
+          ]
+
+          if not pool:
+              raise SystemExit("No questions found in data/questions.json")
+
+          current = data.get("todayQuestion")
+          candidates = [q for q in pool if q != current] or pool
+          data["todayQuestion"] = random.choice(candidates)
+
+          path.write_text(
+              json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          EOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet data/questions.json; then
+            echo "No change to todayQuestion."
+            exit 0
+          fi
+
+          git add data/questions.json
+          git commit -m "Update daily question"
+          git push
